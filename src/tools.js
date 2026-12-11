@@ -4,6 +4,7 @@ import { AUDIO_KINDS, IMAGE_KINDS, MEDIA_KINDS, RASTER_KINDS, VIDEO_KINDS } from
 const ImageConvert = lazy(() => import('./tools/ImageConvert'));
 const ImagesToPdf = lazy(() => import('./tools/ImagesToPdf'));
 const PngToSvg = lazy(() => import('./tools/PngToSvg'));
+const RemoveBackground = lazy(() => import('./tools/RemoveBackground'));
 const MergePdf = lazy(() => import('./tools/MergePdf'));
 const SplitPdf = lazy(() => import('./tools/SplitPdf'));
 const PdfToImage = lazy(() => import('./tools/PdfToImage'));
@@ -105,6 +106,16 @@ export const TOOLS = [
     description: 'Trace images into scalable vector SVGs, or wrap them losslessly in an SVG.',
     accepts: RASTER_KINDS,
     component: PngToSvg,
+  },
+  {
+    slug: 'remove-background',
+    title: 'Remove Background',
+    category: 'image',
+    from: 'jpg',
+    to: 'png',
+    description: 'Cut out people, products and objects with AI. Get a transparent PNG or a new background colour.',
+    accepts: RASTER_KINDS,
+    component: RemoveBackground,
   },
 
   {

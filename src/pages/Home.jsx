@@ -4,6 +4,7 @@ import Dropzone from '../components/Dropzone';
 import { CATEGORIES, TOOLS } from '../tools';
 import { detectKind } from '../lib/files';
 import { setPendingFiles } from '../lib/handoff';
+import { Window } from '../components/controls';
 
 const ALL_KINDS = [...new Set(TOOLS.flatMap((t) => t.accepts))];
 
@@ -83,34 +84,40 @@ export default function Home() {
           PDFs, images, iPhone photos, Office documents, audio and video — all converted and compressed right in your browser. No sign-up, no limits,
           no watermarks.
         </p>
-        {!dropped ? (
-          <Dropzone
-            kinds={ALL_KINDS}
-            onFiles={setDropped}
-            label="Choose any files"
-            hint="or drop / paste them — we’ll suggest what you can do"
-          />
-        ) : (
-          <div className="suggest">
-            <div className="suggest-head">
-              <h2>
-                What should we do with {dropped.length === 1 ? `“${dropped[0].name}”` : `these ${dropped.length} files`}?
-              </h2>
-              <button className="btn btn-ghost btn-sm" onClick={() => setDropped(null)}>
-                Choose other files
-              </button>
-            </div>
-            {suggestions.length ? (
-              <div className="tool-grid">
-                {suggestions.map((t) => (
-                  <ToolCard key={t.slug} tool={t} onClick={() => open(t)} />
-                ))}
+        <Window
+          className="hero-window"
+          title="Snippets"
+          accessory={<span className="local-badge">🔒 On this device</span>}
+        >
+          {!dropped ? (
+            <Dropzone
+              kinds={ALL_KINDS}
+              onFiles={setDropped}
+              label="Choose any files"
+              hint="or drop / paste them — we’ll suggest what you can do"
+            />
+          ) : (
+            <div className="suggest">
+              <div className="suggest-head">
+                <h2>
+                  What should we do with {dropped.length === 1 ? `“${dropped[0].name}”` : `these ${dropped.length} files`}?
+                </h2>
+                <button className="btn btn-ghost btn-sm" onClick={() => setDropped(null)}>
+                  Choose other files
+                </button>
               </div>
-            ) : (
-              <p className="notice">No single tool accepts this mix of files. Try selecting files of one type.</p>
-            )}
-          </div>
-        )}
+              {suggestions.length ? (
+                <div className="tool-grid">
+                  {suggestions.map((t) => (
+                    <ToolCard key={t.slug} tool={t} onClick={() => open(t)} />
+                  ))}
+                </div>
+              ) : (
+                <p className="notice">No single tool accepts this mix of files. Try selecting files of one type.</p>
+              )}
+            </div>
+          )}
+        </Window>
         <ul className="features">
           <li>
             <b>🔒 Private</b> Files never leave your device.

@@ -100,8 +100,28 @@ export function ColorInput({ value, onChange }) {
 export function Progress({ value, label }) {
   return (
     <div className="progress" role="progressbar" aria-valuenow={Math.round(value * 100)} aria-valuemin={0} aria-valuemax={100}>
-      <div className="progress-bar" style={{ width: `${Math.max(2, value * 100)}%` }} />
       {label && <div className="progress-label">{label}</div>}
+      <div className="progress-track">
+        <div className="progress-bar" style={{ width: `${Math.max(2, value * 100)}%` }} />
+      </div>
     </div>
+  );
+}
+
+/** A macOS-style window: title bar with traffic lights, then content. */
+export function Window({ title, accessory, children, className = '' }) {
+  return (
+    <section className={`window ${className}`}>
+      <div className="titlebar">
+        <span className="traffic-lights" aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+        <span className="titlebar-title">{title}</span>
+        <span className="titlebar-accessory">{accessory}</span>
+      </div>
+      <div className="window-body">{children}</div>
+    </section>
   );
 }

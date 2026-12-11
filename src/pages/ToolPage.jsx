@@ -1,6 +1,7 @@
 import { Suspense, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { TOOLS } from '../tools';
+import { Window } from '../components/controls';
 
 export default function ToolPage({ tool }) {
   const Component = tool.component;
@@ -18,9 +19,11 @@ export default function ToolPage({ tool }) {
         <h1>{tool.title}</h1>
         <p className="lead">{tool.description}</p>
       </div>
-      <Suspense fallback={<div className="muted center">Loading tool…</div>}>
-        <Component tool={tool} />
-      </Suspense>
+      <Window title={tool.title} accessory={<span className="local-badge">🔒 On this device</span>}>
+        <Suspense fallback={<div className="muted center">Loading tool…</div>}>
+          <Component tool={tool} />
+        </Suspense>
+      </Window>
       {related.length > 0 && (
         <section className="related">
           <h2>Related tools</h2>
